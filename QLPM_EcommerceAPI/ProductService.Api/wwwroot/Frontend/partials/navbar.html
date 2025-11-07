@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
   <div class="container">
-    <a class="navbar-brand" href="index.html">E-Shop</a>
+    <a class="navbar-brand" href="/Frontend/index.html">E-Shop</a>
     <button
       class="navbar-toggler"
       type="button"
@@ -15,32 +15,37 @@
     <div class="collapse navbar-collapse" id="navbarsExample">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link" href="index.html">Trang chủ</a>
+          <a class="nav-link" href="/Frontend/index.html">Trang chủ</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="products.html">Sản phẩm</a>
+          <a class="nav-link" href="/Frontend/products.html">Sản phẩm</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="cart.html">Giỏ hàng</a>
+          <a class="nav-link" href="/Frontend/cart.html">Giỏ hàng</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="profile.html">Tài khoản</a>
+          <a class="nav-link" href="/Frontend/profile.html">Tài khoản</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="admin/index.html">Admin</a>
+          <a class="nav-link" href="/Frontend/admin/index.html">Admin</a>
         </li>
       </ul>
       <div class="d-flex">
-        <a class="btn btn-outline-light btn-sm me-2" href="login.html"
+        <a class="btn btn-outline-light btn-sm me-2" href="/Frontend/login.html"
           >Đăng nhập</a
         >
-        <a class="btn btn-warning btn-sm" href="register.html">Đăng ký</a>
+        <a class="btn btn-warning btn-sm" href="/Frontend/register.html"
+          >Đăng ký</a
+        >
       </div>
     </div>
   </div>
 </nav>
 <script type="module">
-  import { applyNavbarAuth, enableGlobalSpinner } from "./assets/js/ui.js";
+  import {
+    applyNavbarAuth,
+    enableGlobalSpinner,
+  } from "/Frontend/assets/js/ui.js";
   enableGlobalSpinner();
   applyNavbarAuth();
 </script>
