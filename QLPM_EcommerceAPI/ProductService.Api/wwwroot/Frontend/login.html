@@ -40,12 +40,23 @@
         document.getElementById(id).innerHTML = html;
       }
 
-      // SỬA: Dùng đường dẫn tuyệt đối
+      // 1. Tải HTML của Navbar
       await loadPartial("navbar", "/Frontend/partials/navbar.html");
 
-      // SỬA: Dùng đường dẫn tuyệt đối
+      // 2. THÊM MỚI: Import các hàm từ ui.js (dùng cho navbar)
+      import {
+        applyNavbarAuth,
+        enableGlobalSpinner,
+      } from "/Frontend/assets/js/ui.js";
+
+      // 3. Import các hàm từ api.js (dùng cho trang này)
       import { AuthAPI } from "/Frontend/assets/js/api.js";
 
+      // 4. THÊM MỚI: Chạy các hàm của navbar
+      enableGlobalSpinner();
+      applyNavbarAuth();
+
+      // 5. Code logic cũ của trang login.html (giữ nguyên)
       document.getElementById("btnLogin").onclick = async () => {
         const email = document.getElementById("email").value.trim();
         const pass = document.getElementById("password").value;
@@ -57,7 +68,6 @@
         try {
           await AuthAPI.login(email, pass);
           alert("Đăng nhập thành công");
-          // SỬA: Dùng đường dẫn tuyệt đối
           location.href = "/Frontend/index.html";
         } catch (err) {
           console.error(err);

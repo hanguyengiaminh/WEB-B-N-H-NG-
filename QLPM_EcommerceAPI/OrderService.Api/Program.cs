@@ -1,8 +1,8 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using OrderService.Api.Data;
-using System.Text;
+
+// ĐÃ XÓA 4 DÒNG USING AUTHENTICATION TẠI ĐÂY
+// (JwtBearer, IdentityModel, Tokens, Text)
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,34 +23,9 @@ builder.Services.AddDbContext<OrderDbContext>(options => options.UseSqlServer(co
     sql => sql.MigrationsHistoryTable("__EFMigrationsHistory_Order")
 ));
 
-// JWT Auth (giống AuthService)
-var jwtKey = builder.Configuration["Jwt:Key"] ?? "dev-super-secret-key-change-in-production-please";
-var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "ECommerce.Auth";
-var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "ECommerce.Client";
-var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
-
-builder.Services
-    .AddAuthentication(options =>
-    {
-        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-    })
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = jwtIssuer,
-            ValidAudience = jwtAudience,
-            IssuerSigningKey = signingKey
-        };
-    });
-
-
-
+// ==========================================================
+// ĐÃ XÓA TOÀN BỘ KHỐI CẤU HÌNH JWT VÀ AUTHENTICATION TẠI ĐÂY
+// ==========================================================
 
 var app = builder.Build();
 
@@ -61,8 +36,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors("AllowAll");
-app.UseAuthentication();
-app.UseAuthorization();
+
+// ==========================================================
+// ĐÃ XÓA 2 DÒNG MIDDLEWARE AUTH TẠI ĐÂY
+// ==========================================================
+// app.UseAuthentication();
+// app.UseAuthorization();
 
 app.MapControllers();
 

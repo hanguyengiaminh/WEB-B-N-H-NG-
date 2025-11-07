@@ -33,15 +33,25 @@
         document.getElementById(id).innerHTML = html;
       }
 
-      // SỬA: Dùng đường dẫn tuyệt đối
+      // 1. Tải HTML của Navbar
       await loadPartial("navbar", "/Frontend/partials/navbar.html");
 
-      // SỬA: Dùng đường dẫn tuyệt đối
+      // 2. THÊM MỚI: Import các hàm từ ui.js (dùng cho navbar)
+      import {
+        applyNavbarAuth,
+        enableGlobalSpinner,
+      } from "/Frontend/assets/js/ui.js";
+
+      // 3. Import các hàm từ api.js (dùng cho trang này)
       import { CartAPI, OrderAPI } from "/Frontend/assets/js/api.js";
 
+      // 4. THÊM MỚI: Chạy các hàm của navbar
+      enableGlobalSpinner();
+      applyNavbarAuth();
+
+      // 5. Code logic cũ của trang cart.html (giữ nguyên)
       const cartEl = document.getElementById("cart");
 
-      // SỬA 5: Thêm try...catch để xử lý lỗi (ví dụ: khi chưa đăng nhập)
       async function render() {
         try {
           const cart = await CartAPI.get();
@@ -61,7 +71,6 @@
           }</ul><div class="mt-2">Tổng: <b>${total.toLocaleString()} VND</b></div>`;
         } catch (err) {
           console.error("Không thể tải giỏ hàng:", err);
-          // SỬA: Dùng đường dẫn tuyệt đối
           cartEl.innerHTML =
             '<div class="alert alert-warning">Bạn cần <a href="/Frontend/login.html">Đăng nhập</a> để xem giỏ hàng.</div>';
           document.getElementById("btnCheckout").disabled = true;

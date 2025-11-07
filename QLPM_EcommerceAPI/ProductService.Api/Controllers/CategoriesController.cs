@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+//using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProductService.Api.Data;
@@ -28,7 +28,7 @@ namespace ProductService.Api.Controllers
 			return Ok(cat);
 		}
 
-		[Authorize(Roles = "Admin")]
+		//[Authorize(Roles = "Admin")]
 		[HttpPost]
 		public async Task<IActionResult> Create([FromBody] Category cat)
 		{
@@ -38,7 +38,7 @@ namespace ProductService.Api.Controllers
 			return CreatedAtAction(nameof(Get), new { id = cat.Id }, cat);
 		}
 
-		[Authorize(Roles = "Admin")]
+		//[Authorize(Roles = "Admin")]
 		[HttpPut("{id:guid}")]
 		public async Task<IActionResult> Update(Guid id, [FromBody] Category input)
 		{
@@ -50,7 +50,7 @@ namespace ProductService.Api.Controllers
 			return NoContent();
 		}
 
-		[Authorize(Roles = "Admin")]
+		//[Authorize(Roles = "Admin")]
 		[HttpDelete("{id:guid}")]
 		public async Task<IActionResult> Delete(Guid id)
 		{

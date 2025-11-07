@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 using ProductService.Api.Data;
+// ĐÃ XÓA 3 DÒNG USING AUTHENTICATION TẠI ĐÂY
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,10 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
 });
 
+// ==========================================================
+// ĐÃ XÓA TOÀN BỘ KHỐI CẤU HÌNH JWT VÀ AUTHORIZATION TẠI ĐÂY
+// ==========================================================
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -36,6 +41,10 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors("AllowAll");
+
+// ==========================================================
+// ĐÃ XÓA 2 DÒNG MIDDLEWARE AUTH TẠI ĐÂY
+// ==========================================================
 
 // phục vụ static files cho ảnh
 app.UseStaticFiles();

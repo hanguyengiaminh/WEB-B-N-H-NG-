@@ -31,16 +31,27 @@
         document.getElementById(id).innerHTML = html;
       }
 
-      // SỬA: Dùng đường dẫn tuyệt đối
+      // 1. Tải HTML của Navbar
       await loadPartial("navbar", "/Frontend/partials/navbar.html");
 
-      // SỬA: Dùng đường dẫn tuyệt đối
+      // 2. THÊM MỚI: Import các hàm từ ui.js (dùng cho navbar)
+      import {
+        applyNavbarAuth,
+        enableGlobalSpinner,
+      } from "/Frontend/assets/js/ui.js";
+
+      // 3. Import các hàm từ api.js (dùng cho trang này)
       import {
         OrderAPI,
         getUserInfo,
         getUserRole,
       } from "/Frontend/assets/js/api.js";
 
+      // 4. THÊM MỚI: Chạy các hàm của navbar
+      enableGlobalSpinner();
+      applyNavbarAuth();
+
+      // 5. Code logic cũ của trang profile.html (giữ nguyên)
       const info = getUserInfo();
       if (info) {
         document.getElementById("info").innerHTML = `Email: <b>${

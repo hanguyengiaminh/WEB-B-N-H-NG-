@@ -1,5 +1,7 @@
 {
   "Routes": [
+    // === AUTH (Public) ===
+    // Tuyến đường này KHÔNG cần xác thực
     {
       "DownstreamPathTemplate": "/api/auth/{everything}",
       "DownstreamScheme": "http",
@@ -12,6 +14,9 @@
       "UpstreamPathTemplate": "/api/auth/{everything}",
       "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
     },
+
+    // === PRODUCTS (Secured) ===
+    // Tuyến đường này YÊU CẦU xác thực
     {
       "DownstreamPathTemplate": "/api/products/{everything}",
       "DownstreamScheme": "http",
@@ -22,8 +27,37 @@
         }
       ],
       "UpstreamPathTemplate": "/api/products/{everything}",
-      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddClaimsToRequest": {
+        "sub": "X-UserId"
+      }
     },
+    {
+      "DownstreamPathTemplate": "/api/products",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5003
+        }
+      ],
+      "UpstreamPathTemplate": "/api/products",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddClaimsToRequest": {
+        "sub": "X-UserId"
+      }
+    },
+
+    // === ORDERS (Secured) ===
+    // Tuyến đường này YÊU CẦU xác thực
     {
       "DownstreamPathTemplate": "/api/orders/{everything}",
       "DownstreamScheme": "http",
@@ -34,10 +68,18 @@
         }
       ],
       "UpstreamPathTemplate": "/api/orders/{everything}",
-      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddClaimsToRequest": {
+        "sub": "X-UserId"
+      }
     },
 
-    // === TUYẾN ĐƯỜNG CHO GIỎ HÀNG (OrderService 5211) ===
+    // === CART (Secured) ===
+    // Tuyến đường này YÊU CẦU xác thực
     {
       "DownstreamPathTemplate": "/api/cart/{everything}",
       "DownstreamScheme": "http",
@@ -48,7 +90,14 @@
         }
       ],
       "UpstreamPathTemplate": "/api/cart/{everything}",
-      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddClaimsToRequest": {
+        "sub": "X-UserId"
+      }
     },
     {
       "DownstreamPathTemplate": "/api/cart",
@@ -60,10 +109,18 @@
         }
       ],
       "UpstreamPathTemplate": "/api/cart",
-      "UpstreamHttpMethod": [ "GET", "POST" ]
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddClaimsToRequest": {
+        "sub": "X-UserId"
+      }
     },
 
-    // === TUYẾN ĐƯỜNG CHO DANH MỤC (ProductService 5003) ===
+    // === CATEGORIES (Secured) ===
+    // Tuyến đường này YÊU CẦU xác thực
     {
       "DownstreamPathTemplate": "/api/categories/{everything}",
       "DownstreamScheme": "http",
@@ -74,7 +131,14 @@
         }
       ],
       "UpstreamPathTemplate": "/api/categories/{everything}",
-      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddClaimsToRequest": {
+        "sub": "X-UserId"
+      }
     },
     {
       "DownstreamPathTemplate": "/api/categories",
@@ -86,7 +150,14 @@
         }
       ],
       "UpstreamPathTemplate": "/api/categories",
-      "UpstreamHttpMethod": [ "GET", "POST" ]
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      },
+      "AddClaimsToRequest": {
+        "sub": "X-UserId"
+      }
     }
   ],
   "GlobalConfiguration": {

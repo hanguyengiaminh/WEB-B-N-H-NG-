@@ -8,7 +8,7 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link href="assets/css/styles.css" rel="stylesheet" />
+    <link href="/Frontend/assets/css/styles.css" rel="stylesheet" />
   </head>
   <body>
     <div id="navbar"></div>
@@ -37,12 +37,23 @@
         document.getElementById(id).innerHTML = html;
       }
 
-      // SỬA 3: Đường dẫn Navbar tương đối
-      await loadPartial("navbar", "partials/navbar.html");
+      // 1. Tải HTML của Navbar
+      await loadPartial("navbar", "/Frontend/partials/navbar.html");
 
-      // SỬA 4: Đường dẫn API tương đối (thêm './')
-      import { AuthAPI } from "./assets/js/api.js";
+      // 2. THÊM MỚI: Import các hàm từ ui.js (dùng cho navbar)
+      import {
+        applyNavbarAuth,
+        enableGlobalSpinner,
+      } from "/Frontend/assets/js/ui.js";
 
+      // 3. Import các hàm từ api.js (dùng cho trang này)
+      import { AuthAPI } from "/Frontend/assets/js/api.js";
+
+      // 4. THÊM MỚI: Chạy các hàm của navbar
+      enableGlobalSpinner();
+      applyNavbarAuth();
+
+      // 5. Code logic cũ của trang register.html (giữ nguyên)
       document.getElementById("btnRegister").onclick = async () => {
         const fullName = document.getElementById("fullName").value.trim();
         const email = document.getElementById("email").value.trim();
@@ -55,11 +66,10 @@
         try {
           await AuthAPI.register(email, pass, fullName);
           alert("Tạo tài khoản thành công");
-          // SỬA 5: Đường dẫn chuyển trang tương đối
-          location.href = "login.html";
+
+          location.href = "/Frontend/login.html";
         } catch (err) {
           console.error(err);
-          // (Nâng cao): Thêm thông báo lỗi
           alert(
             "Đăng ký thất bại, vui lòng kiểm tra console (F12) hoặc thử lại."
           );

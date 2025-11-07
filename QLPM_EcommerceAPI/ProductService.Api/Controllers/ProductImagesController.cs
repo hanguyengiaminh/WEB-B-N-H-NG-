@@ -1,4 +1,5 @@
-using Microsoft.AspNetCore.Authorization;
+// XÓA (HOẶC BÌNH LUẬN) DÒNG NÀY:
+// using Microsoft.AspNetCore.Authorization; 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -18,7 +19,8 @@ namespace ProductService.Api.Controllers
 			_db = db; _env = env;
 		}
 
-		[Authorize(Roles = "Admin")]
+        // XÓA (HOẶC BÌNH LUẬN) DÒNG NÀY:
+		// [Authorize(Roles = "Admin")] 
 		[HttpPost]
 		[RequestSizeLimit(20_000_000)] // 20MB
 		public async Task<IActionResult> Upload(Guid productId, IFormFile file, [FromQuery] bool isMain = false)
@@ -57,7 +59,8 @@ namespace ProductService.Api.Controllers
 			return Created(relativeUrl, img);
 		}
 
-		[Authorize(Roles = "Admin")]
+        // XÓA (HOẶC BÌNH LUẬN) DÒNG NÀY:
+		// [Authorize(Roles = "Admin")]
 		[HttpDelete("{imageId:guid}")]
 		public async Task<IActionResult> Delete(Guid productId, Guid imageId)
 		{
@@ -69,5 +72,3 @@ namespace ProductService.Api.Controllers
 		}
 	}
 }
-
-

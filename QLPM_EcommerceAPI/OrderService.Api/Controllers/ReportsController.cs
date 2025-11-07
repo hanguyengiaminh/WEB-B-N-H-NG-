@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+//using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OrderService.Api.Data;
@@ -12,7 +12,7 @@ namespace OrderService.Api.Controllers
 		private readonly OrderDbContext _db;
 		public ReportsController(OrderDbContext db) => _db = db;
 
-		[Authorize]
+		//[Authorize]
 		[HttpGet("sales/daily")]
 		public async Task<IActionResult> SalesDaily([FromQuery] int days = 7)
 		{
@@ -26,7 +26,7 @@ namespace OrderService.Api.Controllers
 			return Ok(data);
 		}
 
-		[Authorize]
+		//[Authorize]
 		[HttpGet("top-products")]
 		public async Task<IActionResult> TopProducts([FromQuery] int top = 5)
 		{
