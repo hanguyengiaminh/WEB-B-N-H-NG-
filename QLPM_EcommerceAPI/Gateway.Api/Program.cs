@@ -65,6 +65,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+// Dòng này phải ở Gateway
 app.UseHttpsRedirection();
 
 // === SỬA 2: THÊM MIDDLEWARE CORS VÀO ĐÂY (PHẢI TRƯỚC OCELOT) ===

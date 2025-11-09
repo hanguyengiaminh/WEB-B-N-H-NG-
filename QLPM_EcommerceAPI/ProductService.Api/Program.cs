@@ -39,7 +39,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+// [SỬA LỖI] BÌNH LUẬN DÒNG NÀY ĐỂ TRÁNH LỖI 307 REDIRECT
+// app.UseHttpsRedirection(); 
 app.UseCors("AllowAll");
 
 // ==========================================================

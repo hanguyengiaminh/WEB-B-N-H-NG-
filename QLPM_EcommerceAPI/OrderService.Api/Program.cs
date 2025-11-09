@@ -13,6 +13,7 @@ builder.Services.AddOpenApi();
 // CORS dev
 builder.Services.AddCors(options =>
 {
+    // Tên policy là "AllowAll"
     options.AddPolicy("AllowAll", p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod());
 });
 
@@ -34,7 +35,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+// [SỬA LỖI] BÌNH LUẬN DÒNG NÀY ĐỂ SỬA LỖI 401
+// app.UseHttpsRedirection(); 
+
+// [SỬA LỖI CHÍNH TẢ] Sửa "AlloweAll" thành "AllowAll"
 app.UseCors("AllowAll");
 
 // ==========================================================

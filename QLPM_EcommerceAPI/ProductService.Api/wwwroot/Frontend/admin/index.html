@@ -33,6 +33,9 @@
               class="form-control mb-1"
               placeholder="Ảnh chính (URL)"
             />
+            <select id="pCategory" class="form-select mb-1">
+              <option value="">-- Chọn danh mục --</option>
+            </select>
             <button id="btnCreateP" class="btn btn-primary btn-sm">Tạo</button>
           </div>
           <div id="plist"></div>
@@ -88,7 +91,7 @@
       // 1. Tải HTML của Navbar
       await loadPartial("navbar", "/Frontend/partials/navbar.html");
 
-      // 2. THÊM MỚI: Import các hàm từ ui.js (dùng cho navbar)
+      // 2. Import các hàm từ ui.js (dùng cho navbar)
       import {
         applyNavbarAuth,
         enableGlobalSpinner,
@@ -97,11 +100,11 @@
       // 3. Import các hàm từ api.js (dùng cho trang này)
       import { ProductAPI, AdminAPI } from "/Frontend/assets/js/api.js";
 
-      // 4. THÊM MỚI: Chạy các hàm của navbar
+      // 4. Chạy các hàm của navbar
       enableGlobalSpinner();
       applyNavbarAuth();
 
-      // 5. Code logic cũ của trang admin/index.html (giữ nguyên)
+      // 5. Code logic
       async function refresh() {
         const plistEl = document.getElementById("plist");
         try {
@@ -118,7 +121,7 @@
                 if (!confirm("Bạn có chắc muốn xóa sản phẩm này?")) return;
                 try {
                   await AdminAPI.deleteProduct(b.dataset.id);
-                  await refresh(); // Tải lại danh sách
+                  await refresh();
                 } catch (err) {
                   console.error("Xóa sản phẩm thất bại:", err);
                   alert("Xóa sản phẩm thất bại.");
@@ -132,15 +135,78 @@
         }
       }
 
+      async function loadCategories() {
+        const sel = document.getElementById("pCategory");
+        sel
+          .querySelectorAll("option:not(:first-child)")
+          .forEach((o) => o.remove());
+        try {
+          const cats = await ProductAPI.listCategories();
+          cats.forEach((c) => {
+            const opt = document.createElement("option");
+            opt.value = c.id;
+            opt.textContent = c.name;
+            sel.appendChild(opt);
+          });
+        } catch (err) {
+          console.error("Tải danh mục thất bại:", err);
+          sel.disabled = true;
+          sel.innerHTML = '<option value="">Lỗi tải danh mục</option>';
+        }
+      }
+
+      // [THAY ĐỔI] Thêm hàm tải và hiển thị danh sách danh mục để xóa
+      async function refreshCategories() {
+        const clistEl = document.getElementById("clist");
+        try {
+          const cs = await ProductAPI.listCategories();
+          clistEl.innerHTML = cs
+            .map(
+              (c) =>
+                `<div class="card p-2 mb-2 d-flex flex-row justify-content-between align-items-center">${c.name}<button class="btn btn-sm btn-outline-danger" data-id="${c.id}">Xóa</button></div>`
+            )
+            .join("");
+
+          // Gắn sự kiện cho các nút xóa danh mục
+          Array.from(document.querySelectorAll("#clist button")).forEach(
+            (b) =>
+              (b.onclick = async () => {
+                if (!confirm("Bạn có chắc muốn xóa danh mục này?")) return;
+                try {
+                  await AdminAPI.deleteCategory(b.dataset.id);
+                  alert("Đã xóa danh mục");
+                  await refreshCategories(); // Tải lại danh sách (để xóa)
+                  await loadCategories(); // Tải lại dropdown (của sản phẩm)
+                } catch (err) {
+                  console.error("Xóa danh mục thất bại:", err);
+                  alert("Xóa danh mục thất bại.");
+                }
+              })
+          );
+        } catch (err) {
+          console.error("Tải danh mục thất bại:", err);
+          clistEl.innerHTML =
+            '<div class="alert alert-danger">Không thể tải danh sách danh mục.</div>';
+        }
+      }
+      // [HẾT THAY ĐỔI]
+
       document.getElementById("btnCreateP").onclick = async () => {
+        const catId = document.getElementById("pCategory").value;
+        if (!catId) {
+          alert("Vui lòng chọn danh mục");
+          return;
+        }
+
         try {
           await AdminAPI.createProduct({
             name: document.getElementById("pName").value,
             shortDescription: document.getElementById("pShort").value,
             mainImageUrl: document.getElementById("pImage").value,
+            categoryId: catId,
           });
           alert("Đã tạo sản phẩm");
-          await refresh(); // Tải lại danh sách
+          await refresh();
         } catch (err) {
           console.error("Tạo sản phẩm thất bại:", err);
           alert("Tạo sản phẩm thất bại.");
@@ -153,6 +219,8 @@
             name: document.getElementById("cName").value,
           });
           alert("Đã tạo danh mục");
+          await loadCategories(); // Tải lại dropdown (của sản phẩm)
+          await refreshCategories(); // [THAY ĐỔI] Tải lại danh sách (để xóa)
         } catch (err) {
           console.error("Tạo danh mục thất bại:", err);
           alert("Tạo danh mục thất bại.");
@@ -177,8 +245,10 @@
         }
       };
 
-      // Tải danh sách sản phẩm ban đầu
+      // Tải dữ liệu ban đầu
       refresh();
+      loadCategories();
+      refreshCategories(); // [THAY ĐỔI] Gọi hàm mới khi tải trang
     </script>
   </body>
 </html>
